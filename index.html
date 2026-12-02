@@ -43,7 +43,7 @@ a{color:#1d4ed8;font-weight:600}a:hover{text-decoration:underline}.card ol{paddi
   <button onclick="openTab('university')">Тереңдетілген физика</button>
   <button onclick="openTab('virtualLab')">Виртуалды зертхана</button>
   <button onclick="openTab('calculator')">Калькулятор</button>
-  <button onclick="openTab('teacherResults')">Мұғалім нәтижелері</button>
+  <button onclick="openTab('teacherResults')">Тексеру пункті</button>
   <button onclick="openTab('assistant')">AI көмекші</button>
 </nav>
 
@@ -204,9 +204,9 @@ a{color:#1d4ed8;font-weight:600}a:hover{text-decoration:underline}.card ol{paddi
   <div id="topicDetails" class="result" style="display:none"></div>
 </div>
 <div id="teacherResults" class="section">
-  <h2>Мұғалім бөлімі — тест нәтижелері</h2>
-  <p>Оқушылардың тақырып бойынша тест нәтижелерін көру үшін мұғалім құпиясөзін енгізіңіз.</p>
-  <label for="teacherPassword">Мұғалім құпиясөзі</label>
+  <h2>Тексеру пункті — тест нәтижелері</h2>
+  <p>Білім алушылардың тақырып бойынша тест нәтижелерін көру үшін оқытушы құпиясөзін енгізіңіз.</p>
+  <label for="teacherPassword">Оқытушы құпиясөзі</label>
   <input id="teacherPassword" type="password" autocomplete="current-password" placeholder="Құпиясөз" style="display:block;max-width:360px;width:100%;padding:10px;margin:8px 0">
   <button type="button" id="loadTeacherResults">Нәтижелерді жүктеу</button>
   <p id="teacherResultsStatus" aria-live="polite"></p>
@@ -22476,7 +22476,7 @@ quantumCurriculum["Кванттық механикадағы спин және �
 
 
 
-/* Physics AI: оқушы нәтижелерін D1 дерекқорына тіркеу және мұғалім көрінісі */
+/* Physics AI: білім алушы нәтижелерін D1 дерекқорына тіркеу және оқытушы көрінісі */
 (function initPhysicsAIResults(){
   const API = 'https://physics-ai-server.zhsa-2001-11.workers.dev/api/test-results';
   const details = document.getElementById('topicDetails');
@@ -22496,7 +22496,7 @@ quantumCurriculum["Кванттық механикадағы спин және �
       wrap.className = 'physics-ai-student-name';
       wrap.style.cssText = 'margin:12px 0;padding:12px;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc';
       const label = document.createElement('label');
-      label.textContent = 'Оқушының аты-жөні';
+      label.textContent = 'Білім алушының аты-жөні';
       label.style.cssText = 'display:block;font-weight:600;margin-bottom:6px';
       const input = document.createElement('input');
       input.type = 'text'; input.maxLength = 120; input.required = true;
@@ -22572,7 +22572,7 @@ quantumCurriculum["Кванттық механикадағы спин және �
     if(!studentName){
       event.preventDefault(); event.stopImmediatePropagation();
       if(nameInput){nameInput.focus();nameInput.style.borderColor='#dc2626';}
-      alert('Тестті бастамас бұрын оқушының аты-жөнін енгізіңіз.');
+      alert('Тестті бастамас бұрын білім алушының аты-жөнін енгізіңіз.');
       return;
     }
     nameInput.style.borderColor='#94a3b8';
@@ -22612,7 +22612,7 @@ quantumCurriculum["Кванттық механикадағы спин және �
     const status=document.getElementById('teacherResultsStatus');
     const table=document.getElementById('teacherResultsTable');
     table.textContent='';
-    if(!password){status.textContent='Мұғалім құпиясөзін енгізіңіз.';return;}
+    if(!password){status.textContent='Оқытушы құпиясөзін енгізіңіз.';return;}
     status.textContent='Нәтижелер жүктелуде…';
     try{
       const response=await fetch(API,{headers:{'Authorization':'Bearer '+password}});
@@ -22621,7 +22621,7 @@ quantumCurriculum["Кванттық механикадағы спин және �
       const rows=Array.isArray(payload)?payload:(payload.results||payload.data||[]);
       if(!rows.length){status.textContent='Әзірге сақталған нәтиже жоқ.';return;}
       const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-      table.innerHTML='<table style="width:100%;border-collapse:collapse;margin-top:12px"><thead><tr><th style="padding:9px;border:1px solid #cbd5e1">Оқушы</th><th style="padding:9px;border:1px solid #cbd5e1">Тақырып</th><th style="padding:9px;border:1px solid #cbd5e1">Дұрыс жауап</th><th style="padding:9px;border:1px solid #cbd5e1">Уақыты</th></tr></thead><tbody>'+rows.map(r=>'<tr><td style="padding:9px;border:1px solid #cbd5e1">'+esc(r.student_name)+'</td><td style="padding:9px;border:1px solid #cbd5e1">'+esc(r.test_name)+'</td><td style="padding:9px;border:1px solid #cbd5e1">'+esc(r.correct_answers)+' / '+esc(r.total_questions)+'</td><td style="padding:9px;border:1px solid #cbd5e1">'+esc(r.created_at)+'</td></tr>').join('')+'</tbody></table>';
+      table.innerHTML='<table style="width:100%;border-collapse:collapse;margin-top:12px"><thead><tr><th style="padding:9px;border:1px solid #cbd5e1">Білім алушы</th><th style="padding:9px;border:1px solid #cbd5e1">Тақырып</th><th style="padding:9px;border:1px solid #cbd5e1">Дұрыс жауап</th><th style="padding:9px;border:1px solid #cbd5e1">Уақыты</th></tr></thead><tbody>'+rows.map(r=>'<tr><td style="padding:9px;border:1px solid #cbd5e1">'+esc(r.student_name)+'</td><td style="padding:9px;border:1px solid #cbd5e1">'+esc(r.test_name)+'</td><td style="padding:9px;border:1px solid #cbd5e1">'+esc(r.correct_answers)+' / '+esc(r.total_questions)+'</td><td style="padding:9px;border:1px solid #cbd5e1">'+esc(r.created_at)+'</td></tr>').join('')+'</tbody></table>';
       status.textContent='Жүктелген нәтиже саны: '+rows.length;
     }catch(error){
       status.textContent=error.message==='Failed to fetch'?'Нәтижелерді жүктеу қатесі: серверге қосылу мүмкін болмады. Worker мекенжайын, CORS және D1 байланысын тексеру қажет.':error.message;
